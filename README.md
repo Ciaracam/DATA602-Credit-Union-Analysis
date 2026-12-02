@@ -17,11 +17,12 @@ Can historical credit quality, financial performance, balance-sheet characterist
 
 The project uses quarterly NCUA Call Report data from Q1 2018 through Q2 2026.
 
+**Data Source:** [NCUA Quarterly Call Report Data](https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data)
+
 The main files used are:
 
 - `FS220.txt`
 - `FS220A.txt`
-- `FOICU.txt`
 
 To keep the data consistent over time, the analysis was limited to credit unions with complete observations across all 34 quarters. Credit unions with fewer than 100 members in any quarter were also removed.
 
@@ -62,13 +63,15 @@ All features were created using current or historical information only.
 
 ## Modeling Approach
 
-The data were split by time instead of randomly so the model would be trained on earlier periods and tested on later periods.
+The data were split by time instead of randomly so the model would be trained using earlier information and evaluated on later periods.
 
-- **Training:** through Q2 2023
-- **Validation:** Q3 2023 through Q2 2024
-- **Test:** Q3 2024 through Q2 2025
+- **Training predictors:** through Q2 2021
+- **Validation predictors:** Q3 2022 through Q2 2023
+- **Test predictors:** Q3 2024 through Q2 2025
 
-Selected continuous features were winsorized at the 1st and 99th percentiles. The limits were calculated using the training data only and then applied to the validation and test sets.
+Because the target looks 12 months ahead, these periods correspond to outcomes through Q2 2022 for training, Q3 2023 through Q2 2024 for validation, and Q3 2025 through Q2 2026 for testing.
+
+Selected continuous features were capped at the 1st and 99th percentiles. The limits were calculated using the training data only and then applied to the validation and test sets.
 
 The final model is a Gradient Boosting classifier using:
 
@@ -76,7 +79,7 @@ The final model is a Gradient Boosting classifier using:
 - Learning rate of 0.05
 - Maximum depth of 3
 
-Different probability thresholds were tested on the validation set. A threshold of 0.25 had the highest validation F1 score and was used for the final test evaluation.
+Different probability thresholds were tested on the validation set. A threshold of 0.10 had the highest validation F1 score and was used for the final test evaluation.
 
 ## Baseline
 
@@ -95,15 +98,15 @@ The baseline assumes that if a credit union's delinquency ratio is above 1.25% n
 
 The final Gradient Boosting model achieved:
 
-- Accuracy: 78.5%
-- Precision: 61.3%
-- Recall: 77.0%
-- F1 Score: 68.3%
-- ROC-AUC: 0.859
+- Accuracy: 72.9%
+- Precision: 52.9%
+- Recall: 85.4%
+- F1 Score: 65.4%
+- ROC-AUC: 0.855
 
-The Gradient Boosting model had slightly lower accuracy and precision than the baseline, but it had higher recall and F1.
+The Gradient Boosting model had lower accuracy, precision, and F1 score than the persistence baseline, but it had much higher recall.
 
-The biggest improvement was recall. The model identified about 77% of the credit unions that actually experienced elevated delinquency 12 months later, compared with about 67% for the baseline.
+The biggest difference was recall. The model identified about 85% of the credit unions that actually experienced elevated delinquency 12 months later, compared with about 67% for the baseline.
 
 ## Key Findings
 
@@ -115,7 +118,7 @@ The strongest features were:
 2. Four-quarter rolling average delinquency
 3. Delinquency ratio four quarters earlier
 4. Prior-quarter delinquency ratio
-5. Historical 12-month loan growth
+5. Four-quarter maximum delinquency
 
 Overall, current delinquency and recent delinquency trends were the most useful for predicting which credit unions would have elevated delinquency 12 months later.
 
