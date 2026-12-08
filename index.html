@@ -7817,7 +7817,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Changes-from-Earlier-Checkpoint">Changes from Earlier Checkpoint<a class="anchor-link" href="#Changes-from-Earlier-Checkpoint">¶</a></h2><p>The earlier checkpoint focused mainly on loan growth trends using NCUA data from Q2 2022 through Q2 2026. For the final project, the analysis was expanded to Q1 2018 through Q2 2026 and shifted toward predicting whether a credit union will experience elevated loan delinquency 12 months later.</p>
 <p>The final analysis also uses a more consistent group of credit unions by keeping only those with complete data across all 34 quarters and at least 100 members in every quarter. Additional financial, growth, and delinquency history features were created to support the prediction model.</p>
-<p>The exploratory analysis was updated to focus on factors related to future delinquency, and a Gradient Boosting model was added with chronological training, validation, and test periods. These changes were made to better align the analysis with the final research question and evaluate whether historical information can be used to predict future delinquency.</p>
+<p>The exploratory analysis was updated to focus on factors related to future delinquency, and a Gradient Boosting model was added with chronological training, validation, and test periods. These changes helped us focus the final analysis on the updated research question and test whether historical information could actually predict future delinquency.</p>
 </div>
 </div>
 </div>
@@ -8662,7 +8662,7 @@ Name: proportion, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Exploratory-Data-Analysis-and-Statistical-Findings">Exploratory Data Analysis and Statistical Findings<a class="anchor-link" href="#Exploratory-Data-Analysis-and-Statistical-Findings">¶</a></h2><p>Before building the machine learning model, several statistical methods were used to better understand the relationships between current credit union characteristics and future delinquency.</p>
+<h2 id="Exploratory-Data-Analysis-and-Statistical-Findings">Exploratory Data Analysis and Statistical Findings<a class="anchor-link" href="#Exploratory-Data-Analysis-and-Statistical-Findings">¶</a></h2><p>Before building the model, we used several statistical tests to see which factors were actually related to future delinquency.</p>
 <p>The analysis focuses on three questions:</p>
 <ol>
 <li>How strongly is current delinquency related to delinquency 12 months later?</li>
@@ -8767,7 +8767,7 @@ Name: proportion, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Correlation-Analysis">Correlation Analysis<a class="anchor-link" href="#Correlation-Analysis">¶</a></h3><p>The correlation between current delinquency and delinquency 12 months later was 0.464. This shows a moderate positive relationship, meaning credit unions with higher delinquency today tend to also have higher delinquency one year later.</p>
+<h3 id="Correlation-Analysis">Correlation Analysis<a class="anchor-link" href="#Correlation-Analysis">¶</a></h3><p>The correlation between current delinquency and delinquency 12 months later was 0.464. This means credit unions with higher delinquency today also tend to have higher delinquency 12 months later, although the relationship is not perfect.</p>
 <p>This shows that current delinquency is useful for predicting future delinquency, but it does not explain the outcome by itself.</p>
 </div>
 </div>
@@ -9925,7 +9925,7 @@ Gradient Boosting was a good fit because it can pick up nonlinear relationships 
 <li><strong>ROC-AUC:</strong> 0.855</li>
 </ul>
 <p>Compared with the persistence baseline, the Gradient Boosting model had lower accuracy, precision, and F1 score, but much higher recall.</p>
-<p>The biggest difference was recall. The model identified about 85% of the credit unions that actually experienced elevated delinquency 12 months later, compared with about 67% for the baseline.</p>
+<p>The biggest difference was recall. The model identified about 85% of the test cases that actually experienced elevated delinquency 12 months later, compared with about 67% for the baseline.</p>
 </div>
 </div>
 </div>
@@ -10057,8 +10057,8 @@ Test ROC-AUC: 0.8550618196313253
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The confusion matrix shows that the model correctly identified 4,225 credit unions that later experienced elevated delinquency and missed 722 cases. It also flagged 3,756 credit unions that did not later experience elevated delinquency.</p>
-<p>This reflects the model's focus on recall. It catches most future elevated-delinquency cases, but the lower probability threshold also results in more false positives.</p>
+<p>The model correctly identified 4,225 test cases that later experienced elevated delinquency and missed 722 elevated cases. It also flagged 3,756 cases that did not later experience elevated delinquency.</p>
+<p>This shows the tradeoff of using the lower cutoff: the model catches more future elevated cases, but it also creates more false positives.</p>
 </div>
 </div>
 </div>
@@ -10091,16 +10091,15 @@ Test ROC-AUC: 0.8550618196313253
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Feature-Importance">Feature Importance<a class="anchor-link" href="#Feature-Importance">¶</a></h3><p>The feature importance results show that current and historical delinquency measures were the strongest predictors in the final model.</p>
-<p>The most important features were:</p>
+<h3 id="Feature-Importance">Feature Importance<a class="anchor-link" href="#Feature-Importance">¶</a></h3><p>The most important features were:</p>
 <ul>
-<li>Current delinquency ratio</li>
 <li>Four-quarter rolling average delinquency</li>
+<li>Current delinquency ratio</li>
 <li>Delinquency ratio four quarters earlier</li>
 <li>Prior-quarter delinquency ratio</li>
 <li>Four-quarter maximum delinquency</li>
 </ul>
-<p>Current delinquency had the highest importance by a wide margin. Historical loan growth and credit union size also contributed, but to a much smaller extent.</p>
+<p>The feature importance results show that recent delinquency history was the strongest predictor of future elevated delinquency. The 4-quarter average delinquency was the most important feature, followed by the current delinquency ratio. Other recent delinquency measures were also important, while historical loan growth and credit union size had much smaller impacts on the model.</p>
 </div>
 </div>
 </div>
@@ -10295,7 +10294,7 @@ Test ROC-AUC: 0.8550618196313253
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Baseline-Comparison">Baseline Comparison<a class="anchor-link" href="#Baseline-Comparison">¶</a></h3><p>The Gradient Boosting model had lower accuracy, precision, and F1 score than the persistence baseline, but it had much higher recall.</p>
-<p>This means the model identified a larger share of credit unions that actually experienced elevated delinquency 12 months later. For this project, the higher recall is useful because the goal is to identify as many future elevated-delinquency cases as possible.</p>
+<p>This means the model identified a larger share of test cases that actually experienced elevated delinquency 12 months later. For this project, the higher recall is useful because catching future elevated-delinquency cases is especially important for an early screening model.</p>
 </div>
 </div>
 </div>
@@ -10377,7 +10376,7 @@ Test ROC-AUC: 0.8550618196313253
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Conclusion">Conclusion<a class="anchor-link" href="#Conclusion">¶</a></h2><p>This project showed that current financial information and recent delinquency history can be used to predict whether a credit union will have elevated loan delinquency 12 months later.</p>
 <p>The final Gradient Boosting model had a ROC-AUC of 0.855 and recall of 85.4% on the test set. Compared with the persistence baseline, the model identified a much larger share of future elevated-delinquency cases, although its accuracy, precision, and F1 score were lower.</p>
-<p>The strongest predictors were current delinquency and recent delinquency trends. Overall, the results suggest that the model may be most useful as an early screening tool for identifying credit unions that may need further review.</p>
+<p>The strongest predictors came from recent delinquency history, especially the 4-quarter average delinquency and current delinquency ratio. Overall, the model would be most useful as an early screening tool to identify credit unions that may need a closer look.</p>
 </div>
 </div>
 </div>
